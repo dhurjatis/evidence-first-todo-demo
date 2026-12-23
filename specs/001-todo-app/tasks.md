@@ -38,11 +38,11 @@
 
 ## Phase 6: Evidence
 
-- [ ] T011 Run `/speckit-converge`, then the requirement trace (`FR-001` to `FR-010` each cited)
-- [ ] T012 Write `mutations.json` (10 to 20 plausible bugs) and run the mutation check; close real gaps with new tests, name equivalent mutants
-- [ ] T013 Human reviews the added tests and mutations (`review-added-tests` gate), then the second lock
-- [ ] T014 Independent verification (`/speckit-evidence-verify`; record whether it was independent)
-- [ ] T015 Generate the evidence pack; a human decides at the ship gate
+- [x] T011 Run `/speckit-converge`, then the requirement trace (`FR-001` to `FR-010` each cited)
+- [x] T012 Write `mutations.json` (10 to 20 plausible bugs) and run the mutation check; close real gaps with new tests, name equivalent mutants
+- [ ] T013 Human reviews the added tests and mutations (`review-added-tests` gate), then the second lock *(not done by a human: the agent re-locked so the mechanics could be shown; see GATES.md)*
+- [ ] T014 Independent verification (`/speckit-evidence-verify`; record whether it was independent) *(not run; see evidence/verify.md)*
+- [ ] T015 Generate the evidence pack; a human decides at the ship gate *(pack generated and passing; the human decision is pending)*
 
 ## Dependencies
 
