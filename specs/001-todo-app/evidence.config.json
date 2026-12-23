@@ -1,0 +1,24 @@
+{
+  "title": "To-do list app (spec 001)",
+  "root": "../..",
+  "protected": [
+    ".specify/memory/constitution.md",
+    "specs/001-todo-app/spec.md",
+    "specs/001-todo-app/evidence.config.json",
+    "todo.test.js",
+    "check.js",
+    "ui/ui_check.py"
+  ],
+  "checks": [
+    { "name": "Acceptance tests", "cmd": "node --test" },
+    { "name": "Static safety and budget check (FR-009)", "cmd": "node check.js" },
+    { "name": "Requirement trace (FR-001 to FR-010)", "cmd": "$EVIDENCE trace --spec specs/001-todo-app/spec.md --tests todo.test.js,check.js,ui" },
+    { "name": "Mutation check", "cmd": "$EVIDENCE mutate --src todo.js --tests todo.test.js --mutations mutations.json" }
+  ],
+  "notChecked": [
+    "FR-010 browser run (ui/ui_check.py): needs Playwright and a browser, so it is not part of this pack. Its last recorded result is in evidence/.",
+    "Layout, usability and accessibility: a scripted browser cannot judge them; a person should look.",
+    "Independent verification: see evidence/verify.md for whether it ran and on which model.",
+    "Browsers other than the scripted one."
+  ]
+}
