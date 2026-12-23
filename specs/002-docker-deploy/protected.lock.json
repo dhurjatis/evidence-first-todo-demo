@@ -1,0 +1,7 @@
+{
+  ".specify/memory/constitution.md": "42889e465701b64352457b374058a4cd8c3b208afacdcc3ba77c32f1af7c2bc0",
+  "specs/002-docker-deploy/spec.md": "909e0ae2120699e706c2c6c2d9072b76b4a6a24068da27705fbb7762d213cbdb",
+  "specs/002-docker-deploy/evidence.config.json": "6b746df58853962f1c133099b88ba3a93e0bb4fcbe8b140dc9e2e0bb8f5ed69a",
+  "deploy/check-deploy.js": "c0dc37c4c4689c805d8d9f75de22cb889fc16e5a60b8e111def66ccd726923c0",
+  "deploy/smoke.sh": "a5276e82b2d09d13ca3934a68876ca820f5da76e48948d70a68a19325e29429a"
+}

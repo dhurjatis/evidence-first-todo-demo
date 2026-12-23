@@ -1,0 +1,1 @@
+Locked 5 protected files in specs/002-docker-deploy/protected.lock.json

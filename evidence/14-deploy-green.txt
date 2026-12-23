@@ -1,0 +1,11 @@
+PASS FR-001 base image pinned to a version tag
+PASS FR-002 runs as non-root (unprivileged base, no USER root)
+PASS FR-003 only index.html, todo.js and nginx.conf are copied
+PASS FR-003 .dockerignore excludes everything by default
+PASS FR-004 HEALTHCHECK declared
+PASS FR-005 CSP present, pins the one inline script, and the hash matches index.html
+PASS FR-005 CSP blocks remote scripts and framing; nosniff set
+PASS FR-006 compose: read-only fs, cap_drop ALL, no-new-privileges
+PASS FR-008 image tag comes from TODO_TAG
+
+all static deploy checks passed

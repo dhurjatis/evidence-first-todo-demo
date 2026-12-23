@@ -1,0 +1,24 @@
+{
+  "title": "Docker deployment (spec 002)",
+  "root": "../..",
+  "protected": [
+    ".specify/memory/constitution.md",
+    "specs/002-docker-deploy/spec.md",
+    "specs/002-docker-deploy/evidence.config.json",
+    "deploy/check-deploy.js",
+    "deploy/smoke.sh"
+  ],
+  "checks": [
+    { "name": "Static deploy checks (FR-001..FR-006, FR-008)", "cmd": "node deploy/check-deploy.js" },
+    { "name": "Requirement trace (FR-001 to FR-008)", "cmd": "$EVIDENCE trace --spec specs/002-docker-deploy/spec.md --tests deploy/check-deploy.js,deploy/smoke.sh" }
+  ],
+  "notChecked": [
+    "FR-007 smoke test (deploy/smoke.sh) was NOT run: the authoring sandbox has no Docker daemon. Run it on a Docker host: bash deploy/smoke.sh.",
+    "The image was never built here; the Dockerfile has not been exercised.",
+    "The static checks are regex checks on config text. They were not mutation-tested.",
+    "Independent verification did NOT run: one agent session wrote the checks and the files (evidence/verify.md).",
+    "Gates: no human approved spec 002, its plan, or a ship decision (GATES.md).",
+    "TLS, host hardening and image CVEs are out of scope."
+  ],
+  "notes": "EVIDENCE-notes.md"
+}
