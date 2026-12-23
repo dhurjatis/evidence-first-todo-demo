@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-do list</title>
+<style>
+  body { font: 16px system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; color: #1f2a44; }
+  h1 { margin-bottom: 12px; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; padding: 8px; font: inherit; }
+  button { font: inherit; padding: 6px 10px; cursor: pointer; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e5e5e5; }
+  li span { flex: 1; word-break: break-word; }
+  li.done span { text-decoration: line-through; color: #888; }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; flex-wrap: wrap; }
+  .on { font-weight: bold; }
+  #error { color: #b00020; min-height: 1.2em; }
+</style>
+</head>
+<body>
+<h1>To-do list</h1>
+<form id="form">
+  <input type="text" id="text" placeholder="What needs doing?" maxlength="200" aria-label="New task" autofocus>
+  <button type="submit">Add</button>
+</form>
+<div id="error" role="alert"></div>
+<ul id="list"></ul>
+<div class="bar">
+  <span id="count"></span>
+  <span id="filters"></span>
+  <button id="clear" type="button">Clear completed</button>
+</div>
+<script src="todo.js"></script>
+<script>
+(function () {
+  var KEY = 'todo-demo-v1', view = 'all', list = [];
+  try { list = Todo.parse(localStorage.getItem(KEY)); } catch (e) { list = []; }
+  var $ = function (id) { return document.getElementById(id); };
+
+  function commit(next) {
+    list = next;
+    try { localStorage.setItem(KEY, Todo.serialize(list)); } catch (e) { /* storage unavailable */ }
+    render();
+  }
+  function attempt(fn) {
+    try { $('error').textContent = ''; commit(fn()); return true; }
+    catch (e) { $('error').textContent = e.message; return false; }
+  }
+  function button(label, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.addEventListener('click', onClick);
+    return b;
+  }
+  function render() {
+    var ul = $('list');
+    ul.textContent = '';
+    Todo.filter(list, view).forEach(function (t) {
+      var li = document.createElement('li');
+      if (t.done) li.className = 'done';
+      var box = document.createElement('input');
+      box.type = 'checkbox'; box.checked = t.done; box.setAttribute('aria-label', 'Done: ' + t.text);
+      box.addEventListener('change', function () { attempt(function () { return Todo.toggle(list, t.id); }); });
+      var span = document.createElement('span');
+      span.textContent = t.text;
+      li.appendChild(box); li.appendChild(span);
+      li.appendChild(button('Edit', function () {
+        var v = window.prompt('Edit task', t.text);
+        if (v !== null) attempt(function () { return Todo.edit(list, t.id, v); });
+      }));
+      li.appendChild(button('Delete', function () { attempt(function () { return Todo.remove(list, t.id); }); }));
+      ul.appendChild(li);
+    });
+    var n = Todo.remaining(list);
+    $('count').textContent = n + (n === 1 ? ' item left' : ' items left');
+    var f = $('filters');
+    f.textContent = '';
+    ['all', 'active', 'completed'].forEach(function (name) {
+      var b = button(name, function () { view = name; render(); });
+      if (name === view) b.className = 'on';
+      f.appendChild(b);
+    });
+  }
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (attempt(function () { return Todo.add(list, $('text').value); })) $('text').value = '';
+  });
+  $('clear').addEventListener('click', function () { attempt(function () { return Todo.clearCompleted(list); }); });
+  render();
+})();
+</script>
+</body>
+</html>

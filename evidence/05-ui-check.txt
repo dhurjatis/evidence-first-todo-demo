@@ -1,0 +1,14 @@
+$ CHROME_PATH=/usr/bin/google-chrome python3 ui/ui_check.py
+PASS adds three tasks
+PASS count shows 3 left
+PASS blank rejected with message
+PASS toggle updates count
+PASS completed filter shows 1
+PASS active filter shows 2
+PASS edit changes text
+PASS delete removes one
+PASS tasks survive reload
+PASS clear completed removes done task
+PASS script payload shown as text, not run
+PASS corrupt storage loads as empty list
+UI checks: 12/12 passed

@@ -1,0 +1,21 @@
+$ node --test
+# tests 9
+# pass 9
+# fail 0
+$ node check.js
+shipped files: 2, shipped lines: 142, banned patterns: 0
+$ evidence.js trace
+| Requirement | Cited by | Text |
+| --- | --- | --- |
+| FR-001 | todo.test.js | Adding a task MUST trim surrounding whitespace, reject empty or whitespace-only text, and  |
+| FR-002 | todo.test.js | Every task MUST have an id that is unique within the list, including after removals and af |
+| FR-003 | todo.test.js | Toggling a task MUST change only the targeted task; removing MUST delete only the targeted |
+| FR-004 | todo.test.js | Editing a task's text MUST follow the same rules as adding (FR-001). |
+| FR-005 | todo.test.js | Filtering MUST support `all`, `active` and `completed`, and MUST reject any other filter n |
+| FR-006 | todo.test.js | Clearing completed tasks MUST remove only completed tasks; the remaining count MUST count  |
+| FR-007 | todo.test.js | No operation MAY modify the list it receives; each MUST return a new list. |
+| FR-008 | todo.test.js | Tasks MUST be saved and restored exactly; stored data that is not valid JSON or not a list |
+| FR-009 | check.js, ui/ui_check.py | Task text MUST be shown as plain text and never interpreted as markup or script. |
+| FR-010 | ui/ui_check.py | The page MUST let a person add, complete, edit, delete and filter tasks and clear complete |
+
+requirements: 10, unmapped: 0, stale citations: 0
