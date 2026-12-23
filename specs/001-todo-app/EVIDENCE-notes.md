@@ -5,3 +5,4 @@
 - **Rollback**: delete `todo.js` and `index.html`, or `git revert`. Not tried.
 - **Policy violations**: none recorded; no agent tooling enforced policy in this demo.
 - **Provenance**: the code, tests and mutation list were carried over from an earlier version of this demo (same code, same 17 mutations), so the numbers are comparable. The process around them (constitution, spec, plan, tasks, locks, trace) is new.
+- **Re-lock after constitution 1.0.1**: the agent re-locked after rewording principle III (see GATES.md). No human approved it.

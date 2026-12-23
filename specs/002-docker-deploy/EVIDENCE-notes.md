@@ -3,3 +3,4 @@
 - **Change budget**: new files only (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `deploy/`). No app file touched.
 - **Rollback not tried**: `TODO_TAG=<previous> docker compose up -d`.
 - The "red" run failed by crashing on a missing Dockerfile, not by reporting failed checks one by one. It proves the build files did not exist; it is weaker evidence than a clean per-check failure.
+- **Re-lock after constitution 1.0.1**: the agent re-locked after rewording principle III (see GATES.md). No human approved it.

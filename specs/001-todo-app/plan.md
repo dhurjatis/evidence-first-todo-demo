@@ -34,7 +34,7 @@ A single-page, offline to-do list. All behaviour that can be tested without a br
 | --- | --- |
 | I. Intent approved first | Spec and plan go to the `review-spec` and `review-plan` gates before tasks are generated (see GATES.md for this demo's status). |
 | II. Tests first, cited by requirement | `tasks.md` puts every test task before implementation; test names start with `FR-nnn`. |
-| III. Build cannot edit what defines done | The evidence lock covers the constitution, `spec.md` and all test and check files. |
+| III. Edits to what defines done are detected | The evidence lock covers the constitution, `spec.md` and all test and check files. |
 | IV. Independent verification | A verifier step runs after the build; this demo records that it was not independent. |
 | V. Tests are tested | A mutation check with a hand-written bug list follows the build. |
 | VI. Autonomy earned | Tier T1 in the spec. |

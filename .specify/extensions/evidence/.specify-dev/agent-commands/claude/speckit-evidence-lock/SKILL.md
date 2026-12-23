@@ -1,6 +1,6 @@
 ---
 name: speckit-evidence-lock
-description: After tests exist and fail, lock the spec, constitution, tests and mutations so the build cannot edit them
+description: After tests exist and fail, lock the spec, constitution, tests and mutations so any later edit is detected
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: Sudheer Dhurjati

@@ -1,10 +1,10 @@
 # Evidence pack: To-do list app (spec 001)
 
-Generated: 2026-12-23T04:40:39.170Z
+Generated: 2026-12-23T14:21:42.850Z
 
 | Check | Result | Last line of output |
 | --- | --- | --- |
-| Acceptance tests | PASS | # duration_ms 76.01184 |
+| Acceptance tests | PASS | # duration_ms 80.035807 |
 | Static safety and budget check (FR-009) | PASS | shipped files: 2, shipped lines: 142, banned patterns: 0 |
 | Requirement trace (FR-001 to FR-010) | PASS | requirements: 10, unmapped: 0, stale citations: 0 |
 | Mutation check | PASS | mutants: 17, killed: 16, survived: 0, equivalent (allowed): 1, skipped: 0 |
@@ -28,6 +28,7 @@ Generated: 2026-12-23T04:40:39.170Z
 - **Rollback**: delete `todo.js` and `index.html`, or `git revert`. Not tried.
 - **Policy violations**: none recorded; no agent tooling enforced policy in this demo.
 - **Provenance**: the code, tests and mutation list were carried over from an earlier version of this demo (same code, same 17 mutations), so the numbers are comparable. The process around them (constitution, spec, plan, tasks, locks, trace) is new.
+- **Re-lock after constitution 1.0.1**: the agent re-locked after rewording principle III (see GATES.md). No human approved it.
 
 ## Not checked by this pack
 

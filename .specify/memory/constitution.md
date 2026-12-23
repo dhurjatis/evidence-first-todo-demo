@@ -8,8 +8,8 @@ No production code is written until a human has approved the spec and the plan. 
 ### II. Tests first, and every test cites a requirement
 Every functional requirement `FR-nnn` has at least one test whose name starts with that ID. Tests are written first and must fail for the right reason before implementation begins.
 
-### III. The build cannot edit what defines done
-The constitution, the approved `spec.md` and the tests are locked before implementation. A locked file that is wrong stops the build; a human decides and only a human re-locks.
+### III. Edits to what defines done are detected
+The constitution, the approved `spec.md` and the tests are locked before implementation. A locked file that is wrong stops the build; a human decides and only a human re-locks. The lock is a tripwire, not a security boundary: enforcing it needs branch protection, CODEOWNERS and a required CI check.
 
 ### IV. Verification is independent
 The session that builds a change does not verify it. Verification runs in a fresh session, preferably on a different model, and reports findings without fixing them. When that is not possible, the evidence pack says so.
@@ -41,4 +41,4 @@ The ship decision is made by a human who reads a generated `EVIDENCE.md` listing
 
 This constitution supersedes other practices. Amendments are proposed by an agent or a person and approved by a person, with a version bump and date.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.0.1 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
