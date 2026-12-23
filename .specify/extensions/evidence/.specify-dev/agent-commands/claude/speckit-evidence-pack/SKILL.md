@@ -30,5 +30,5 @@ $ARGUMENTS
 
    It runs every check in the config, verifies that the protected files are unchanged, lists what was not checked and writes `specs/<feature>/EVIDENCE.md`. It exits non-zero if anything failed.
 2. If it failed, do not edit `EVIDENCE.md` or soften the result. Fix the cause, or stop and report.
-3. Append by hand only what a tool cannot know, under a heading `## Added by hand`: diff size against the plan's change budget, browser or API traces with what was tried and seen, any policy violations, and the rollback steps with whether they were tried.
+3. Put what a tool cannot know in the notes file named by `notes` in `evidence.config.json` (for example `specs/<feature>/EVIDENCE-notes.md`): diff size against the plan's change budget, browser or API traces with what was tried and seen, any policy violations, and the rollback steps with whether they were tried. The pack includes that file under `## Added by hand` and keeps it when regenerated. Never edit the generated `EVIDENCE.md` itself.
 4. Hand `EVIDENCE.md` to the person for the ship decision. Do not mark the gate as approved yourself.

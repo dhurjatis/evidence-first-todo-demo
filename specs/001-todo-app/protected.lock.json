@@ -1,8 +1,9 @@
 {
   ".specify/memory/constitution.md": "42889e465701b64352457b374058a4cd8c3b208afacdcc3ba77c32f1af7c2bc0",
   "specs/001-todo-app/spec.md": "d9b336e261dc203c0ae41030579be4f662b4bb6457f5f7dfbae12c4a8c69836b",
-  "specs/001-todo-app/evidence.config.json": "d235f63fc5b1d76fd5aa72273f8e44ee2211f9742ceef0c171ff89f417d265ef",
-  "todo.test.js": "408ce85e977841ef4ff2bebf01fed1bed3b16f8baa6f0476864c4d5dbb33be6d",
+  "specs/001-todo-app/evidence.config.json": "938fbe1a2a305083eaabd9e32963f1db1305408923674e6d5446d6fe8699b59b",
+  "todo.test.js": "f83c4a76eeb41c9659b98bfe172feffdbdf9a7c365c9e32b1cdf179f8b6b32ab",
   "check.js": "2f144e90b4c9c737da6eefd65163e0ee4d9560d6d288089294d056d52cfa8050",
-  "ui/ui_check.py": "1cced888acd2e0d83c3afa87a2c4391f48b2a3588c0a942065e67abb2ae2f537"
+  "ui/ui_check.py": "1cced888acd2e0d83c3afa87a2c4391f48b2a3588c0a942065e67abb2ae2f537",
+  "mutations.json": "e0489294eff72a248fcbebeb5063704d95dc7dee503e67b33531ea4e8d87f299"
 }

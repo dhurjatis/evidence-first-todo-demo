@@ -11,6 +11,7 @@
     { "name": "Requirement trace", "cmd": "$EVIDENCE trace --spec specs/<NNN-feature>/spec.md --tests <path/to/tests>" },
     { "name": "Mutation check", "cmd": "$EVIDENCE mutate --src <source file> --tests <test file> --mutations mutations.json" }
   ],
+  "notes": "specs/<NNN-feature>/EVIDENCE-notes.md",
   "notChecked": [
     "Anything that needs a running system, a browser or a human eye: list it here instead of implying it was checked."
   ]

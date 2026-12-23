@@ -1,0 +1,2 @@
+$ evidence.js lock   (second lock; no human approved this in the demo, see GATES.md)
+Locked 7 protected files in specs/001-todo-app/protected.lock.json

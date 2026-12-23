@@ -1,0 +1,24 @@
+$ node --test (after adding 2 tests)
+# tests 11
+# pass 11
+# fail 0
+
+$ evidence.js pack   (BEFORE a human re-locks)
+## Protected files
+
+- .specify/memory/constitution.md: unchanged
+- specs/001-todo-app/spec.md: unchanged
+- specs/001-todo-app/evidence.config.json: CHANGED OR MISSING
+- todo.test.js: CHANGED OR MISSING
+- check.js: unchanged
+- ui/ui_check.py: unchanged
+
+## Not checked by this pack
+
+- FR-010 browser run (ui/ui_check.py): needs Playwright and a browser, so it is not part of this pack. Its last recorded result is in evidence/.
+- Layout, usability and accessibility: a scripted browser cannot judge them; a person should look.
+- Independent verification: see evidence/verify.md for whether it ran and on which model.
+- Browsers other than the scripted one.
+
+Verdict: NOT READY. 2 problem(s) above.
+exit=1

@@ -183,6 +183,9 @@ function pack(args) {
       lines.push('- ' + f + ': ' + (same ? 'unchanged' : 'CHANGED OR MISSING'));
     }
   }
+  if (config.notes && fs.existsSync(path.join(dir, config.notes))) {
+    lines.push('', '## Added by hand', '', fs.readFileSync(path.join(dir, config.notes), 'utf8').trim());
+  }
   if ((config.notChecked || []).length) {
     lines.push('', '## Not checked by this pack', '');
     for (const n of config.notChecked) lines.push('- ' + n);

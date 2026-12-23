@@ -85,3 +85,20 @@ test('FR-002 ids stay unique after loading saved data', () => {
   l = T.add(l, 'new');
   assert.notStrictEqual(l[0].id, l[1].id);
 });
+
+// Added after the first mutation run found two real gaps (evidence/07-mutation-first-run.txt).
+test('FR-002 ids stay unique when an earlier task is removed', () => {
+  let l = T.add(T.add(T.add([], 'a'), 'b'), 'c');
+  l = T.remove(l, l[0].id);
+  l = T.add(l, 'd');
+  assert.strictEqual(new Set(l.map((t) => t.id)).size, l.length);
+});
+
+test('FR-007 inputs are unchanged after every call (snapshot, works without freezing)', () => {
+  const l = T.toggle(T.add(T.add([], 'a'), 'b'), 't1');
+  const before = JSON.stringify(l);
+  const id = l[0].id;
+  T.add(l, 'c'); T.toggle(l, id); T.remove(l, id); T.edit(l, id, 'z');
+  T.filter(l, 'active'); T.clearCompleted(l); T.remaining(l); T.serialize(l);
+  assert.strictEqual(JSON.stringify(l), before);
+});

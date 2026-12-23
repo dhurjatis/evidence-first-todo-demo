@@ -1,0 +1,7 @@
+- **Diff against the change budget**: 2 shipped files (`todo.js` 46 lines, `index.html` 94 lines; 142 in total, budget 300), zero dependencies, no network calls. Within budget.
+- **Mutation check**: 17 bugs injected. First run: 14 killed, 3 survived. Two were real test gaps (ids reused after a removal; a function that changed its input), closed by two new tests (`evidence/08-pack-before-relock.txt` shows the pack refusing until the re-lock). One is an equivalent mutant: `parse accepts non-array` replaces `Array.isArray(data) ?` with `true ?`, and the `try/catch` around the same code turns the resulting error into an empty list, so the observable behaviour cannot differ. Final: 16 killed, 1 equivalent, 0 survived.
+- **Browser run** (not part of the pack): 12 of 12 passed in Chrome (`evidence/05-ui-check.txt`), including a hostile `<img onerror>` payload shown as text and corrupt storage loading as an empty list.
+- **Converge**: found one checking gap, T016 (edit-to-empty is not in the browser run). Still open.
+- **Rollback**: delete `todo.js` and `index.html`, or `git revert`. Not tried.
+- **Policy violations**: none recorded; no agent tooling enforced policy in this demo.
+- **Provenance**: the code, tests and mutation list were carried over from an earlier version of this demo (same code, same 17 mutations), so the numbers are comparable. The process around them (constitution, spec, plan, tasks, locks, trace) is new.
