@@ -1,0 +1,32 @@
+installed:
+- evidence
+settings:
+  auto_execute_hooks: true
+hooks:
+  after_implement:
+  - extension: evidence
+    command: speckit.evidence.trace
+    enabled: true
+    optional: false
+    priority: 5
+    prompt: Execute speckit.evidence.trace?
+    description: Every requirement must be cited by a test
+    condition: null
+  - extension: evidence
+    command: speckit.evidence.verify
+    enabled: true
+    optional: true
+    priority: 10
+    prompt: Run independent verification? Use a fresh session or a different model
+      than the builder.
+    description: Skeptical review of the finished change
+    condition: null
+  after_converge:
+  - extension: evidence
+    command: speckit.evidence.pack
+    enabled: true
+    optional: true
+    priority: 10
+    prompt: Generate the evidence pack for the ship gate?
+    description: Run the checks and write EVIDENCE.md
+    condition: null

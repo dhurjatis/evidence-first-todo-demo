@@ -1,0 +1,17 @@
+{
+  "title": "<feature name>",
+  "root": "../..",
+  "protected": [
+    ".specify/memory/constitution.md",
+    "specs/<NNN-feature>/spec.md",
+    "<path/to/tests>"
+  ],
+  "checks": [
+    { "name": "Tests", "cmd": "<your test command>" },
+    { "name": "Requirement trace", "cmd": "$EVIDENCE trace --spec specs/<NNN-feature>/spec.md --tests <path/to/tests>" },
+    { "name": "Mutation check", "cmd": "$EVIDENCE mutate --src <source file> --tests <test file> --mutations mutations.json" }
+  ],
+  "notChecked": [
+    "Anything that needs a running system, a browser or a human eye: list it here instead of implying it was checked."
+  ]
+}

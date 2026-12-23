@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "evidence": {
+      "version": "0.1.0",
+      "source": "local",
+      "manifest_hash": "sha256:6e7a7fe8ee90eef5df9e2e631ebec996e772a8acc0acb64660243af3a92e81d9",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.evidence.lock",
+          "speckit.evidence.trace",
+          "speckit.evidence.mutate",
+          "speckit.evidence.verify",
+          "speckit.evidence.pack",
+          "speckit.evidence.learn"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-23T04:34:27.610630+00:00"
+    }
+  }
+}

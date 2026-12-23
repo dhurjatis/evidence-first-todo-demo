@@ -1,0 +1,26 @@
+---
+description: "Generate the evidence pack (EVIDENCE.md) a human reviews at the ship gate"
+---
+
+# Evidence pack
+
+The reviewer reads evidence, not the agent's confidence.
+
+## User Input
+
+```text
+$ARGUMENTS
+```
+
+## Steps
+
+1. Run the pack for the active feature:
+
+   ```bash
+   node .specify/extensions/evidence/scripts/evidence.js pack --config specs/<feature>/evidence.config.json
+   ```
+
+   It runs every check in the config, verifies that the protected files are unchanged, lists what was not checked and writes `specs/<feature>/EVIDENCE.md`. It exits non-zero if anything failed.
+2. If it failed, do not edit `EVIDENCE.md` or soften the result. Fix the cause, or stop and report.
+3. Append by hand only what a tool cannot know, under a heading `## Added by hand`: diff size against the plan's change budget, browser or API traces with what was tried and seen, any policy violations, and the rollback steps with whether they were tried.
+4. Hand `EVIDENCE.md` to the person for the ship decision. Do not mark the gate as approved yourself.

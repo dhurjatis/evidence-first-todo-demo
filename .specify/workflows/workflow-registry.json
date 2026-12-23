@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "workflows": {
+    "speckit": {
+      "name": "Full SDD Cycle",
+      "version": "1.0.2",
+      "description": "Runs specify \u2192 plan \u2192 tasks \u2192 implement with review gates",
+      "source": "bundled",
+      "installed_at": "2026-12-23T04:34:27.214199+00:00",
+      "updated_at": "2026-12-23T04:34:27.214213+00:00"
+    },
+    "evidence-first": {
+      "name": "Evidence-first SDD cycle",
+      "version": "0.1.0",
+      "description": "Spec Kit's specify, plan, tasks, implement cycle plus tests-first locking, trace, mutation check, independent verifier, evidence pack and a human ship gate.",
+      "source": "/home/claude/evidence-first-agentic-dev/workflow/workflow.yml",
+      "installed_at": "2026-12-23T04:34:28.465688+00:00",
+      "updated_at": "2026-12-23T04:34:28.465703+00:00"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+schema_version: "1.0"
+
+workflow:
+  id: "evidence-first"
+  name: "Evidence-first SDD cycle"
+  version: "0.1.0"
+  author: "Sudheer Dhurjati"
+  description: "Spec Kit's specify, plan, tasks, implement cycle plus tests-first locking, trace, mutation check, independent verifier, evidence pack and a human ship gate."
+
+requires:
+  speckit_version: ">=1.5.0"
+  integrations:
+    any:
+      - "claude"
+      - "copilot"
+      - "gemini"
+      - "opencode"
+
+inputs:
+  spec:
+    type: string
+    required: true
+    prompt: "Describe what you want to build"
+  integration:
+    type: string
+    default: "auto"
+    prompt: "Integration to use for the build ('auto' uses the project's integration)"
+  verifier_model:
+    type: string
+    default: ""
+    prompt: "Model for the independent verifier. Use a different model than the builder. Empty means the integration default (not independent)."
+  evidence_spec_verdict:
+    type: string
+    default: ""
+  evidence_plan_verdict:
+    type: string
+    default: ""
+  evidence_tests_verdict:
+    type: string
+    default: ""
+  evidence_ship_verdict:
+    type: string
+    default: ""
+
+steps:
+  - id: specify
+    command: speckit.specify
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.spec }}"
+
+  - id: review-spec
+    type: gate
+    verdict_input: evidence_spec_verdict
+    message: "Review the spec. Check that every requirement is testable and the Operating Constraints (tier, change budget, rollback) are filled in."
+    options: [approve, reject]
+    on_reject: abort
+
+  - id: plan
+    command: speckit.plan
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.spec }}"
+
+  - id: review-plan
+    type: gate
+    verdict_input: evidence_plan_verdict
+    message: "Review the plan against the change budget before tasks are generated."
+    options: [approve, reject]
+    on_reject: abort
+
+  - id: tasks
+    command: speckit.tasks
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.spec }}"
+
+  - id: implement-tests
+    command: speckit.implement
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Implement ONLY the test tasks, up to the first checkpoint. Do not write production code. Stop when the tests exist and fail."
+
+  - id: lock
+    command: speckit.evidence.lock
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.spec }}"
+
+  - id: lock-exists
+    type: shell
+    run: 'F=$(ls -d specs/*/ | sort | tail -1); test -s "${F}protected.lock.json" || { echo "No protected.lock.json in ${F}: the lock step did not run." >&2; exit 1; }'
+
+  - id: implement
+    command: speckit.implement
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Implement the remaining tasks. Do not edit any protected file."
+
+  - id: converge
+    command: speckit.converge
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.spec }}"
+
+  - id: mutate
+    command: speckit.evidence.mutate
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.spec }}"
+
+  - id: review-added-tests
+    type: gate
+    verdict_input: evidence_tests_verdict
+    message: "Review any tests and mutations the mutation step added. Approve to lock them (second lock)."
+    options: [approve, reject]
+    on_reject: abort
+
+  - id: relock
+    command: speckit.evidence.lock
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Second lock: add mutations.json and any approved new tests to protected, then lock again."
+
+  - id: verify-independent
+    type: if
+    condition: "{{ inputs.verifier_model != '' }}"
+    then:
+      - id: verify-other-model
+        command: speckit.evidence.verify
+        integration: "{{ inputs.integration }}"
+        model: "{{ inputs.verifier_model }}"
+        input:
+          args: "{{ inputs.spec }}"
+    else:
+      - id: verify-same-model
+        command: speckit.evidence.verify
+        integration: "{{ inputs.integration }}"
+        input:
+          args: "{{ inputs.spec }} (note: same model as the builder, so this review is not independent)"
+
+  - id: pack
+    type: shell
+    run: 'F=$(ls -d specs/*/ | sort | tail -1); node .specify/extensions/evidence/scripts/evidence.js pack --config "${F}evidence.config.json"'
+
+  - id: ship
+    type: gate
+    verdict_input: evidence_ship_verdict
+    message: "Ship gate. Read EVIDENCE.md and the verifier's findings. Approve only if every check passed and you accept what was not checked."
+    options: [approve, reject]
+    on_reject: abort

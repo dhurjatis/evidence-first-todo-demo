@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "evidence-first": {
+      "version": "0.1.0",
+      "source": "local",
+      "manifest_hash": "sha256:34b6f36770927b9ce0989782507959b140e8b894f897a8fb191db281c704852e",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.tasks"
+        ]
+      },
+      "registered_skills": {
+        "claude": [
+          "speckit-tasks"
+        ]
+      },
+      "installed_at": "2026-12-23T04:34:27.986552+00:00"
+    }
+  }
+}

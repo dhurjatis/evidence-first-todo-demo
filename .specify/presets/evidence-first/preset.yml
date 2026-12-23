@@ -1,0 +1,32 @@
+schema_version: "1.0"
+
+preset:
+  id: "evidence-first"
+  name: "Evidence-first templates"
+  version: "0.1.0"
+  description: "Appends operating constraints and a verification plan to the spec, and makes tests mandatory and requirement-tagged when tasks are generated."
+  author: "Sudheer Dhurjati"
+  repository: "https://github.com/dhurjatis/evidence-first-agentic-dev"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.5.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "spec-template"
+      file: "templates/spec-addendum.md"
+      description: "Adds Operating Constraints and Verification Plan sections to every spec"
+      strategy: "append"
+
+    - type: "command"
+      name: "speckit.tasks"
+      file: "commands/tasks-wrapper.md"
+      description: "Makes tests mandatory, test-first and requirement-tagged when generating tasks"
+      strategy: "wrap"
+
+tags:
+  - "verification"
+  - "tests"
+  - "governance"

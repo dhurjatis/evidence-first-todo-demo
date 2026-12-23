@@ -1,0 +1,60 @@
+schema_version: "1.0"
+
+extension:
+  id: "evidence"
+  name: "Evidence-first verification"
+  version: "0.1.0"
+  description: "Adds the back half of the loop to spec-driven development: requirement-to-test trace, mutation check, independent verifier, evidence pack and a human ship gate."
+  category: "process"
+  effect: "read-write"
+  author: "Sudheer Dhurjati"
+  repository: "https://github.com/dhurjatis/evidence-first-agentic-dev"
+  license: "MIT"
+  homepage: "https://github.com/dhurjatis/evidence-first-agentic-dev"
+
+requires:
+  speckit_version: ">=1.5.0"
+
+provides:
+  commands:
+    - name: "speckit.evidence.lock"
+      file: "commands/lock.md"
+      description: "After tests exist and fail, lock the spec, constitution, tests and mutations so the build cannot edit them"
+    - name: "speckit.evidence.trace"
+      file: "commands/trace.md"
+      description: "Check that every functional requirement in spec.md is cited by a test, and no test cites a missing requirement"
+    - name: "speckit.evidence.mutate"
+      file: "commands/mutate.md"
+      description: "Break the code on purpose and see whether the tests notice; close real gaps, name equivalent mutants"
+    - name: "speckit.evidence.verify"
+      file: "commands/verify.md"
+      description: "Review the change as a skeptical verifier who did not build it; report findings, never fix"
+    - name: "speckit.evidence.pack"
+      file: "commands/pack.md"
+      description: "Generate the evidence pack (EVIDENCE.md) a human reviews at the ship gate"
+    - name: "speckit.evidence.learn"
+      file: "commands/learn.md"
+      description: "Turn an escaped defect into a failing test, a mutation and a constitution amendment proposal"
+
+hooks:
+  after_implement:
+    - command: "speckit.evidence.trace"
+      optional: false
+      priority: 5
+      description: "Every requirement must be cited by a test"
+    - command: "speckit.evidence.verify"
+      optional: true
+      priority: 10
+      prompt: "Run independent verification? Use a fresh session or a different model than the builder."
+      description: "Skeptical review of the finished change"
+  after_converge:
+    command: "speckit.evidence.pack"
+    optional: true
+    prompt: "Generate the evidence pack for the ship gate?"
+    description: "Run the checks and write EVIDENCE.md"
+
+tags:
+  - "verification"
+  - "mutation-testing"
+  - "evidence"
+  - "quality-gate"
