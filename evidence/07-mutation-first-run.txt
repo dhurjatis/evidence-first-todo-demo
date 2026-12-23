@@ -1,0 +1,21 @@
+$ evidence.js mutate --src todo.js --tests todo.test.js --mutations mutations.json
+killed   trim removed
+killed   empty allowed
+killed   limit off by one
+killed   limit removed
+SURVIVED id reuse after remove
+killed   toggle hits all
+killed   remove keeps target
+killed   edit skips validation
+killed   active filter inverted
+killed   unknown filter accepted
+killed   clear removes active
+killed   remaining counts done
+SURVIVED toggle mutates input
+killed   parse keeps invalid items
+killed   parse throws on bad json
+SURVIVED parse accepts non-array
+killed   id from loaded data ignored
+
+mutants: 17, killed: 14, survived: 3, equivalent (allowed): 0, skipped: 0
+exit=1

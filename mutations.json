@@ -1,0 +1,87 @@
+[
+  {
+    "name": "trim removed",
+    "from": "const s = text.trim();",
+    "to": "const s = text;"
+  },
+  {
+    "name": "empty allowed",
+    "from": "if (!s) throw new Error('Text is empty');",
+    "to": ""
+  },
+  {
+    "name": "limit off by one",
+    "from": "if (s.length > MAX)",
+    "to": "if (s.length >= MAX)"
+  },
+  {
+    "name": "limit removed",
+    "from": "if (s.length > MAX)",
+    "to": "if (false)"
+  },
+  {
+    "name": "id reuse after remove",
+    "from": "return 't' + (n + 1);",
+    "to": "return 't' + (list.length + 1);"
+  },
+  {
+    "name": "toggle hits all",
+    "from": "(t.id === id ? { ...t, done: !t.done } : t)",
+    "to": "({ ...t, done: !t.done })"
+  },
+  {
+    "name": "remove keeps target",
+    "from": ".filter((t) => t.id !== id)",
+    "to": ".filter((t) => t.id === id)"
+  },
+  {
+    "name": "edit skips validation",
+    "from": "const s = clean(text);\n    return list.map",
+    "to": "const s = text;\n    return list.map"
+  },
+  {
+    "name": "active filter inverted",
+    "from": "active: (t) => !t.done",
+    "to": "active: (t) => t.done"
+  },
+  {
+    "name": "unknown filter accepted",
+    "from": "throw new Error('Unknown filter: ' + name);",
+    "to": "return list;"
+  },
+  {
+    "name": "clear removes active",
+    "from": "list.filter((t) => !t.done);\n  const remaining",
+    "to": "list.filter((t) => t.done);\n  const remaining"
+  },
+  {
+    "name": "remaining counts done",
+    "from": "list.filter((t) => !t.done).length",
+    "to": "list.filter((t) => t.done).length"
+  },
+  {
+    "name": "toggle mutates input",
+    "from": "list.map((t) => (t.id === id ? { ...t, done: !t.done } : t));",
+    "to": "list.map((t) => { if (t.id === id) t.done = !t.done; return t; });"
+  },
+  {
+    "name": "parse keeps invalid items",
+    "from": "data.filter(valid).map",
+    "to": "data.map"
+  },
+  {
+    "name": "parse throws on bad json",
+    "from": "} catch (e) {\n      return [];",
+    "to": "} catch (e) {\n      throw e;"
+  },
+  {
+    "name": "parse accepts non-array",
+    "from": "Array.isArray(data) ?",
+    "to": "true ?"
+  },
+  {
+    "name": "id from loaded data ignored",
+    "from": "parseInt(String(t.id).slice(1), 10) || 0",
+    "to": "0"
+  }
+]
