@@ -1,50 +1,44 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# To-do Demo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Intent is approved before the build starts (NON-NEGOTIABLE)
+No production code is written until a human has approved the spec and the plan. Every spec states its operating constraints: autonomy tier, change budget and rollback.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Tests first, and every test cites a requirement
+Every functional requirement `FR-nnn` has at least one test whose name starts with that ID. Tests are written first and must fail for the right reason before implementation begins.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. The build cannot edit what defines done
+The constitution, the approved `spec.md` and the tests are locked before implementation. A locked file that is wrong stops the build; a human decides and only a human re-locks.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Verification is independent
+The session that builds a change does not verify it. Verification runs in a fresh session, preferably on a different model, and reports findings without fixing them. When that is not possible, the evidence pack says so.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Tests are tested
+Passing tests are not evidence on their own. A mutation check injects plausible bugs; every survivor is either closed by a new test or named as an equivalent mutant with a reason.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Autonomy is earned, by blast radius
+Every change type starts at T1 (the agent opens a change, a human merges). Promotion to T2 is a recorded human decision after a run of clean T1 changes; any escape demotes. An agent never raises its own tier.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### VII. Small, budgeted changes
+Each feature states a change budget (files, lines, dependencies). Exceeding it stops the work.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### VIII. Every escape becomes a test
+A defect that reaches users gets a failing test first, then a fix, then a mutation that would have caught it and, if a rule would have prevented it, a proposed amendment to this constitution.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Project Constraints
+
+- **Zero runtime dependencies.** No packages, no network calls, no build step.
+- **User text is data.** The UI inserts task text with `textContent` only; `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write` and `eval` are banned.
+- **Logic is pure.** Task logic lives in `todo.js` as pure functions that never mutate their input; `index.html` holds only UI wiring.
+- **Corrupt stored data must not crash the app.** It loads as an empty list.
+
+## Evidence and Gates
+
+The ship decision is made by a human who reads a generated `EVIDENCE.md` listing every check that ran, the status of every locked file and, explicitly, what was not checked. An agent may not edit the pack or mark a gate approved.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes other practices. Amendments are proposed by an agent or a person and approved by a person, with a version bump and date.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
