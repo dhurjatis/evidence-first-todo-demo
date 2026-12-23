@@ -53,3 +53,9 @@
 ## Implementation strategy
 
 MVP is Phase 3 alone (add, complete, count). Everything is small enough to build in one pass, but the order above is kept so the evidence shows tests existed first.
+
+## Phase 7: Converge findings (appended by converge, 2026-12-23)
+
+Compared `todo.js` and `index.html` against spec.md, plan.md and tasks.md. Everything the spec asks for is implemented. One gap in *checking*, not in code:
+
+- [ ] T016 [US2] Partial: Story 2 scenario 1 says editing to empty text is refused and the old text stays. `index.html` handles it (the error is caught and shown, the list is unchanged) and `FR-004` is unit-tested, but `ui/ui_check.py` never edits a task to empty text. Add that case to the browser run. `ui/ui_check.py` is a locked file, so a human must approve the change and re-lock.
