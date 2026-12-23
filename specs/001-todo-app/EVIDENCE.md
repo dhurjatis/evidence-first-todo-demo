@@ -1,10 +1,10 @@
 # Evidence pack: To-do list app (spec 001)
 
-Generated: 2026-12-23T04:37:48.290Z
+Generated: 2026-12-23T04:40:39.170Z
 
 | Check | Result | Last line of output |
 | --- | --- | --- |
-| Acceptance tests | PASS | # duration_ms 65.801102 |
+| Acceptance tests | PASS | # duration_ms 76.01184 |
 | Static safety and budget check (FR-009) | PASS | shipped files: 2, shipped lines: 142, banned patterns: 0 |
 | Requirement trace (FR-001 to FR-010) | PASS | requirements: 10, unmapped: 0, stale citations: 0 |
 | Mutation check | PASS | mutants: 17, killed: 16, survived: 0, equivalent (allowed): 1, skipped: 0 |

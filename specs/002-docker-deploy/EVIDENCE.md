@@ -1,6 +1,6 @@
 # Evidence pack: Docker deployment (spec 002)
 
-Generated: 2026-12-23T04:40:16.678Z
+Generated: 2026-12-23T04:40:41.097Z
 
 | Check | Result | Last line of output |
 | --- | --- | --- |

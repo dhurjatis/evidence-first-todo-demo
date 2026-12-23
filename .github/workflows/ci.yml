@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Evidence pack, spec 001 (tests, static check, trace, mutation check, locks)
+        run: make pack1
+      - name: Evidence pack, spec 002 (static deploy checks, trace, locks)
+        run: make pack2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence
+          path: |
+            specs/001-todo-app/EVIDENCE.md
+            specs/002-docker-deploy/EVIDENCE.md
+  smoke:
+    runs-on: ubuntu-latest
+    needs: evidence
+    steps:
+      - uses: actions/checkout@v4
+      - name: FR-007 container smoke test (spec 002)
+        run: bash deploy/smoke.sh
